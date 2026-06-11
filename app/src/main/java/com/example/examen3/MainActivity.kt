@@ -18,14 +18,12 @@ class MainActivity : AppCompatActivity() {
         val btnRegister = findViewById<Button>(R.id.btnRegister)
         val dbHelper = DatabaseHelper(this)
 
-        // BOTÓN INICIAR SESIÓN (Punto 6)
         btnLogin.setOnClickListener {
             val usuario = etUsername.text.toString()
             val contrasenia = etPassword.text.toString()
 
             if (dbHelper.validarUsuario(usuario, contrasenia)) {
                 val intent = Intent(this, ProfileActivity::class.java)
-                // Le pasamos el nombre del usuario a la pantalla de Perfil
                 intent.putExtra("USUARIO_LOGUEADO", usuario)
                 startActivity(intent)
             } else {
